@@ -5,6 +5,11 @@
 #include "ZadKccp.hpp"
 #include "Section.hpp"
 
+/** @page
+ * @file Section.cpp
+ * @brief implementacja klasy Section reprezentującej kategorię/sekcję zadań
+ */
+
 Section::Section(const int sectionNumber, std::string  sectionName, const std::string& sectionDescription) : TemplateKcpp(sectionNumber, sectionDescription), sectionName(std::move(sectionName))
 {
     exercises.reserve(20);

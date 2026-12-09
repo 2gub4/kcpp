@@ -1,10 +1,66 @@
+/**
+ * @file main.cpp
+ * @brief Punkt wejścia programu – uruchamia kolejno wszystkie zadania laboratoryjne z C++.
+ * @details Każde zadanie jest zaimplementowane w osobnej jednostce translacji
+ *          (katalogi @c src/zadania-* oraz @c include/zadania-*) i udostępnia funkcję
+ *          @c runZad…(), którą wywołuje @ref main. Pomiędzy zadaniami wypisywany jest
+ *          separator ułatwiający czytanie wyjścia konsoli.
+ *
+ * @author Jakub
+ * @date 2026-12-09
+ * @version 1.0
+ *
+ * @see includes.hpp – zbiorcza lista deklaracji funkcji @c runZad…()
+ * @see ZadMetodyAbstrakcyjne.hpp
+ * @see ZadStudent.hpp
+ *
+ * @todo Odkomentować wywołania zadań interaktywnych (wymagają wejścia od użytkownika):
+ *       @c runZadArytmetykaWskaznikowTabliceB, @c runZadCandCPP, @c runZadParzystaCase,
+ *       @c runZadSwitch, @c runZadWhileA oraz @c runZadGra.
+ * @bug Wywołania zadań w komentarzach (np. @c runZadGra) mają inne nazwy niż
+ *      funkcje w modułach (@c runLGra) – nazwy wymagają ujednolicenia.
+ */
+
 #include "includes.hpp"
 #include <string>
 #include <iostream>
 
+/**
+ * @var main_separator
+ * @brief Gruby separator (100 znaków @c '=') oznaczający początek i koniec całego wyjścia programu.
+ */
 const auto main_separator = std::string(100, '=');
+/**
+ * @var separator
+ * @brief Cienki separator (100 znaków @c '-') rozdzielający wyjścia poszczególnych zadań.
+ */
 const auto separator = std::string(100, '-');
 
+/**
+ * @brief Główna funkcja programu.
+ * @details Sekwencyjnie wywołuje funkcje @c runZad…() poszczególnych zadań,
+ *          pomiędzy nimi drukując @ref separator, a na początku i końcu @ref main_separator.
+ *
+ * Schemat działania:
+ * @code{.cpp}
+ * std::cout << main_separator;
+ * runZadEnumExample();
+ * std::cout << separator;
+ * runZadClassExample();
+ * // ... pozostałe zadania ...
+ * std::cout << main_separator;
+ * @endcode
+ *
+ * @note Zadania wymagające interakcji z użytkownikiem są wyłączone (zakomentowane)
+ *       i zastąpione komunikatem w formie @c *runX() here*.
+ * @warning Program zakłada konsolę Windows (część zadań używa @c windows.h).
+ * @pre Zasoby plikowe używane przez @c runZadCinCoutFile muszą być dostępne w katalogu roboczym.
+ * @post Wszystkie zasoby dynamiczne alokowane przez zadania są zwalniane w ich funkcjach.
+ *
+ * @return @c 0 – zakończenie bez błędu.
+ * @retval 0 Sukces.
+ * @sa runZadMetodyAbstrakcyjne, runZadStudent, runZadUnia
+ */
 int main() {
     std::cout << "\n" << main_separator << "\n" << std::endl;
     runZadEnumExample();

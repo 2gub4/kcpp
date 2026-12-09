@@ -7,10 +7,36 @@
 #include "Section.hpp"
 #include "Exercise.hpp"
 
+/**
+ * @file main.cpp
+ * @brief Główna funkcja programu populująca kategorie i udostępniająca UI.
+ * @details Każde zadanie jest zaimplementowane w osobnej parze plików @e .hpp i @e .cpp
+ *          udostępnia funkcję demo @c runZad[@e nazwa_zadania ](), którą wywołuje @ref main.
+ *          Pomiędzy zadaniami znajdują się predefiniowane separatory
+ *
+ * @author Jakub Sosna
+ * @date 2026-12-09
+ * @version 1.0
+ *
+ * @see includes.hpp – zbiorcza lista deklaracji funkcji @c runZad…()
+ *
+ * @todo Dodać filtr do zadań interaktywnych (@e cin ) zamiast trzymać je zakomentowane
+ * @bug Miejscowy rozjazd między nazw wykraczający poza konwencję "@c runZad[@e nazwa_zadania ]()"
+ */
+
+
+/**
+ * Stałe sepratory stringów
+ */
 const auto main_separator = std::string(100, '=');
 const auto separator = std::string(100, '-');
 const auto hash_separator = std::string(100, '#');
 
+
+/**
+ * funkcja do wyświetlania dostępnych kategorii zadań
+ * @param[in] sections {lista dostępnych kategorii zadań do przeglądania}
+ */
 void printAvailableSections(const std::vector<Section*>& sections)
 {
     std::cout << "Dostępne sekcje: \n";
@@ -21,6 +47,11 @@ void printAvailableSections(const std::vector<Section*>& sections)
     std::cout << "\n [0] - Zakończ." << std::endl;
 }
 
+/**
+ * @mainpage
+ * @file main.cpp
+ * @brief Główna funkcja, której ręcznie dodano poszczególne zadania w ramach każdej sekcji oraz zaimplementowano główną pętlę z opcjami nawigacji numerycznej
+ */
 int main()
 {
     SetConsoleOutputCP(CP_UTF8);

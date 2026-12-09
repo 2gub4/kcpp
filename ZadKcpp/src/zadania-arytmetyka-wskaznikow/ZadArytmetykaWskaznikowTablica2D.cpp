@@ -1,6 +1,22 @@
+/**
+ * @file ZadArytmetykaWskaznikowTablica2D.cpp
+ * @brief Funkcje printujące i zadanie @ref ZadArytmetykaWskaznikowTablica2D.
+ * @author Jakub Sosna
+ * @date 2026-12-09
+ */
+
 #include <string>
 #include <iostream>
 
+/**
+ * @brief Format tablicy 2D do wypisania w konsoli.
+ * @param array Wskaźnik na pierwszy element tablicy (układ wierszowy).
+ * @param arraySizeA Liczba wierszy.
+ * @param arraySizeB Liczba kolumn.
+ * @return Napis w postaci @c "[\n  [1, 2, 3],\n ... ]".
+ * @pre @p array wskazuje na co najmniej @c arraySizeA*arraySizeB elementów.
+ * @see display2DArrayAddresses
+ */
 std::string display2DArray(const int* array, const int arraySizeA, const int arraySizeB)
 {
     std::string result = "[\n";
@@ -30,6 +46,14 @@ std::string display2DArray(const int* array, const int arraySizeA, const int arr
     return result;
 }
 
+/**
+ * @brief Wypisuje adresy elementów tablicy 2D.
+ * @param array pointer na array[0].
+ * @param arraySizeA Liczba wierszy.
+ * @param arraySizeB Liczba kolumn.
+ * @pre @p array nie jest @c nullptr.
+ * @warning Dla tablic większych niż rozmiary podane w parametrach następuje wyjście poza zakres.
+ */
 void display2DArrayAddresses(const int* array, const int arraySizeA, const int arraySizeB)
 {
     std::cout << "[\n";
@@ -52,6 +76,11 @@ void display2DArrayAddresses(const int* array, const int arraySizeA, const int a
     std::cout << "]\n";
 }
 
+/**
+ * @brief Demo: tworzy tablicę 3x3, wypisuje jej zawartość oraz adresy elementów.
+ * @test Adresy sąsiednich elementów powinny różnić się o 4 bajty (przy 32-bitowym @c int).
+ * @sa display2DArray, display2DArrayAddresses
+ */
 void runZadArytmetykaWskaznikowTablica2D()
 {
     constexpr int arraySizeA = 3;

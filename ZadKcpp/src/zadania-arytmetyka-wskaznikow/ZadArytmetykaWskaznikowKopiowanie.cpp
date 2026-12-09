@@ -1,7 +1,3 @@
-//
-// Created by Jakub on 17.05.2026.
-//
-
 #include <iostream>
 #include <ostream>
 
